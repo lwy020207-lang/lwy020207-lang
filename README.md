@@ -1,16 +1,44 @@
-## Hi there 👋
+# 안녕하세요, 이원영입니다 👋
 
-<!--
-**lwy020207-lang/lwy020207-lang** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+사용자 경험과 안정적인 클라이언트 구조를 고민하는 **프론트엔드 · 소프트웨어 개발자**를 지망합니다.  
+**비동기 통신 예외 처리, 일관된 UI 상태 관리, 직관적인 인터페이스 구현**을 중심으로 프로젝트를 수행하고 있습니다.
 
-Here are some ideas to get you started:
+---
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### 🛠 Tech Stack
+- **Frontend / Web**: React, JavaScript (ES6+), Vite, HTML5/CSS3, Kakao Maps SDK
+- **Tools & Collaboration**: Git, GitHub
+
+---
+
+### 📌 Featured Project: Route-ON
+> **대중교통·도보 이동시간과 장소 영업시간을 반영한 스마트 동선 최적화 웹 서비스**
+
+- **저장소**: [huijun-yang/Route-ON](https://github.com/huijun-yang/Route-ON)
+- **진행 기간 / 형태**: 2026.09 ~ 2026.12 / 캡스톤 디자인 팀 프로젝트
+- **담당 역할**: **프론트엔드 설계 및 핵심 기능 구현** (`wonyoung` 브랜치 작업)
+
+#### 1) 프로젝트 개요
+단순 최단 거리만 계산하는 기존 길찾기의 한계를 보완하여, 사용자가 방문하려는 장소들의 **영업시간 제약과 실제 대중교통·도보 이동시간**을 함께 고려해 실행 가능한 최적 일정을 제안하는 서비스입니다.
+
+#### 2) 본인 기여 내용 (팀 프로젝트 내 담당 파트)
+> 팀 프로젝트로 진행되었으며, 백엔드 서버 및 최적화 알고리즘은 팀원이 담당하고 아래 프론트엔드 영역을 제가 직접 설계·구현했습니다.
+
+- **공통 API 통신 계층 (`fetchInstance`) 구축**
+  - 모든 REST API 요청에 `Authorization` 토큰 자동 첨부 및 `204` 등 빈 응답 안전 처리
+  - 네트워크 오류, HTTP 오류(`400`/`404`/`422`/`500`), 인증 만료(`401` → 토큰 삭제 및 `auth:expired` 이벤트 발생), 요청 취소(`AbortError`) 유형별 통합 예외 처리
+- **비동기 UI 상태 일관화 (`StatusHandler`)**
+  - 장소·코스·그룹 목록 등 비동기 화면의 로딩·오류·빈 데이터 상태를 단일 공통 컴포넌트로 통합해 UX 일관성 및 유지보수성 확보
+- **지도 연동 및 핵심 사용자 플로우 구현**
+  - Kakao Maps SDK 기반 경로·장소 시각화 및 자동완성 장소 검색
+  - 일정 타임라인, 동적 재계획, 그룹 코스 후보 투표·확정 및 코스 공유 기능 개발
+- **보안 및 환경변수 관리**
+  - 외부 API 키 노출을 막기 위해 백엔드 프록시 경유 구조를 따르고, 프론트엔드 설정값은 `VITE_` 환경변수로 분리 관리
+
+#### 3) 디렉토리 구조 (Frontend)
+```text
+src/
+ ├── api/          # fetchInstance 및 도메인별 REST API 통신 모듈
+ ├── components/   # StatusHandler 등 재사용 UI 컴포넌트
+ ├── pages/        # 코스 생성, 그룹 코스, 일정 재계획, 공유 화면
+ └── utils/        # 데이터 포맷 변환 및 비교용 순수 유틸리티 함수
